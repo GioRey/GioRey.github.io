@@ -1,0 +1,802 @@
+/**
+ * components.css
+ * Componentes visuales del portafolio: botones, badges, tarjeta de código,
+ * tarjetas de servicio, pestañas de filtro CSS puro, tarjetas de proyecto,
+ * experiencia, certificaciones y contacto.
+ */
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  transition: transform var(--transition-fast), box-shadow var(--transition-base),
+    background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.btn--gradient {
+  padding: 0.55rem 1.35rem;
+  border-radius: var(--radius-full);
+  background: linear-gradient(90deg, var(--cyan-600), var(--blue-600));
+  color: var(--text-white);
+  font-size: 0.875rem;
+}
+
+.btn--gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow-cyan);
+}
+
+.btn--primary {
+  padding: 1rem 2rem;
+  background-color: var(--text-white);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-glow-white);
+}
+
+.btn--primary:hover {
+  background-color: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.btn--outline {
+  padding: 1rem 2rem;
+  border: 1px solid #475569;
+  color: var(--text-white);
+  font-weight: 500;
+}
+
+.btn--outline:hover {
+  border-color: var(--cyan-400);
+  background-color: rgba(34, 211, 238, 0.1);
+}
+
+/* ==========================================================================
+   Hero Badge & Tarjeta de Código (developer_profile.dart)
+   ========================================================================== */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-default);
+  color: var(--cyan-400);
+  font-size: 0.875rem;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+}
+
+.status-badge__dot {
+  position: relative;
+  display: inline-flex;
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.status-badge__ping {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--cyan-400);
+  opacity: 0.75;
+  animation: status-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+.status-badge__core {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--cyan-500);
+}
+
+.code-card-glow {
+  position: absolute;
+  inset: -1rem;
+  background: linear-gradient(90deg, var(--cyan-500), var(--blue-600));
+  border-radius: var(--radius-xl);
+  filter: blur(22px);
+  opacity: 0.28;
+  z-index: 0;
+}
+
+.code-card {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(30, 41, 59, 0.65);
+  backdrop-filter: blur(18px);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-xl);
+  transform: rotate(3deg);
+  transition: transform var(--transition-slow);
+}
+
+.code-card:hover {
+  transform: rotate(0deg);
+}
+
+.code-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-default);
+}
+
+.code-card__dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: var(--radius-full);
+}
+
+.code-card__dot--red {
+  background-color: var(--red-500);
+}
+
+.code-card__dot--yellow {
+  background-color: var(--yellow-400);
+}
+
+.code-card__dot--green {
+  background-color: var(--green-500);
+}
+
+.code-card__filename {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.code-card__body {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.code-card__indent-1 {
+  padding-left: 1rem;
+}
+
+.code-card__indent-2 {
+  padding-left: 2rem;
+}
+
+/* ==========================================================================
+   Tarjeta Sobre Mí & Pills de Habilidades
+   ========================================================================== */
+.about-card-wrap {
+  position: relative;
+}
+
+.about-card-glow {
+  position: absolute;
+  inset: 0;
+  background-color: var(--cyan-500);
+  filter: blur(60px);
+  opacity: 0.1;
+  border-radius: var(--radius-full);
+}
+
+.about-card {
+  position: relative;
+  background-color: var(--bg-surface-solid);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  box-shadow: var(--shadow-xl);
+}
+
+.about-card__icon {
+  color: var(--cyan-400);
+  margin-bottom: 1.5rem;
+}
+
+.about-card__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 0.5rem;
+}
+
+.about-card__subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.skill-pill {
+  padding: 0.25rem 0.75rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cyan-300);
+}
+
+/* ==========================================================================
+   Tarjetas de Servicios
+   ========================================================================== */
+.service-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  transition: border-color var(--transition-base),
+    background-color var(--transition-base), transform var(--transition-base);
+}
+
+.service-card:hover {
+  border-color: var(--border-accent);
+  background-color: rgba(30, 41, 59, 0.8);
+  transform: translateY(-3px);
+}
+
+.service-card__icon {
+  display: inline-flex;
+  padding: 1rem;
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+  transition: transform var(--transition-base);
+}
+
+.service-card:hover .service-card__icon {
+  transform: scale(1.1);
+}
+
+.service-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 0.75rem;
+}
+
+.service-card__desc {
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* ==========================================================================
+   Filtros de Portafolio (CSS puro con inputs radio)
+   ========================================================================== */
+.filter-radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.filter-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  background-color: var(--bg-secondary);
+  padding: 0.3rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+}
+
+.filter-tab {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    box-shadow var(--transition-fast);
+  user-select: none;
+}
+
+.filter-tab:hover {
+  color: var(--text-white);
+  background-color: var(--bg-surface-solid);
+}
+
+/* Estado activo de cada pestaña */
+#filter-todos:checked ~ .projects-header .filter-tab[for="filter-todos"],
+#filter-mobile:checked ~ .projects-header .filter-tab[for="filter-mobile"],
+#filter-web:checked ~ .projects-header .filter-tab[for="filter-web"],
+#filter-open-source:checked ~ .projects-header .filter-tab[for="filter-open-source"] {
+  background-color: var(--cyan-600);
+  color: var(--text-white);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Filtrado de tarjetas según la categoría seleccionada */
+#filter-mobile:checked ~ .projects-grid .project-card:not([data-category="mobile"]),
+#filter-web:checked ~ .projects-grid .project-card:not([data-category="web"]),
+#filter-open-source:checked ~ .projects-grid .project-card:not([data-category="open-source"]) {
+  display: none;
+}
+
+/* ==========================================================================
+   Tarjetas de Proyectos
+   ========================================================================== */
+.project-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: border-color var(--transition-base), box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.project-card:hover {
+  border-color: var(--border-accent-strong);
+  box-shadow: 0 20px 30px -10px rgba(8, 145, 178, 0.16);
+  transform: translateY(-4px);
+}
+
+.project-card--featured {
+  border-color: rgba(6, 182, 212, 0.35);
+}
+
+.project-card__media {
+  position: relative;
+  height: 12.5rem;
+  overflow: hidden;
+  background-color: var(--bg-surface-solid);
+}
+
+.project-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform var(--transition-slow), opacity var(--transition-base);
+}
+
+.project-card:hover .project-card__img {
+  transform: scale(1.08);
+  opacity: 1;
+}
+
+.project-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--bg-secondary), transparent 65%);
+  pointer-events: none;
+}
+
+/* Portada ilustrada cuando el proyecto usa arte vectorial temático */
+.project-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  color: var(--text-muted);
+  transition: color var(--transition-base);
+}
+
+.project-card__placeholder--adogtame {
+  background: radial-gradient(circle at 30% 20%, rgba(34, 211, 238, 0.25), transparent 55%),
+    linear-gradient(135deg, #0f2942 0%, #0b1120 100%);
+  color: var(--cyan-400);
+}
+
+.project-card__placeholder-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan-200);
+}
+
+.project-card:hover .project-card__placeholder {
+  color: var(--cyan-400);
+}
+
+.project-card__badges {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.project-badge {
+  background-color: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(6px);
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  border: 1px solid var(--border-default);
+}
+
+.project-badge--new {
+  background: linear-gradient(90deg, rgba(8, 145, 178, 0.92), rgba(37, 99, 235, 0.92));
+  border-color: rgba(103, 232, 249, 0.5);
+}
+
+.project-badge--category {
+  margin-left: auto;
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+
+.project-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.project-card:hover .project-card__title {
+  color: var(--cyan-400);
+}
+
+.project-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.project-card__footer {
+  margin-top: auto;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tech-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-300);
+  background-color: rgba(22, 78, 99, 0.25);
+  border: 1px solid rgba(22, 78, 99, 0.45);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.project-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-white);
+  transition: color var(--transition-fast);
+}
+
+.project-card__link:hover {
+  color: var(--cyan-400);
+}
+
+.project-card__link--store {
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-md);
+  background-color: rgba(6, 182, 212, 0.14);
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  color: var(--cyan-300);
+}
+
+.project-card__link--store:hover {
+  background-color: rgba(6, 182, 212, 0.26);
+  color: var(--text-white);
+}
+
+/* ==========================================================================
+   Tarjetas de Experiencia
+   ========================================================================== */
+.experience-icon-box {
+  display: inline-flex;
+  padding: 0.75rem;
+  background-color: rgba(6, 182, 212, 0.1);
+  border-radius: var(--radius-lg);
+  color: var(--cyan-400);
+}
+
+.exp-card {
+  background-color: var(--bg-surface-alt);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  transition: border-color var(--transition-base), transform var(--transition-base);
+}
+
+.exp-card:hover {
+  border-color: var(--border-accent);
+  transform: translateY(-4px);
+}
+
+.exp-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.exp-card__role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.exp-card__company {
+  color: var(--cyan-400);
+  font-weight: 500;
+  margin-top: 0.2rem;
+}
+
+.exp-card__period {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--border-default);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+}
+
+.exp-card__desc {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.exp-card__footer {
+  border-top: 1px solid rgba(51, 65, 85, 0.55);
+  padding-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.exp-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background-color: var(--bg-secondary);
+  padding: 0.2rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.exp-card__highlight {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cyan-500);
+}
+
+/* ==========================================================================
+   Educación, Cursos e Idiomas
+   ========================================================================== */
+.subsection-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 2rem;
+}
+
+.edu-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.edu-card--muted {
+  opacity: 0.78;
+}
+
+.edu-card__title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-white);
+}
+
+.edu-card__meta {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.edu-card__loc {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.courses-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  font-weight: 500;
+  color: #e2e8f0;
+}
+
+.languages-card {
+  background-color: rgba(15, 23, 42, 0.55);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+.languages-card__title {
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 1rem;
+}
+
+.lang-item + .lang-item {
+  margin-top: 0.9rem;
+}
+
+.lang-item__row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.35rem;
+}
+
+.progress-track {
+  height: 0.5rem;
+  background-color: var(--border-subtle);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+}
+
+.progress-fill--full {
+  width: 100%;
+  background-color: var(--cyan-500);
+}
+
+.progress-fill--60 {
+  width: 60%;
+  background-color: var(--blue-500);
+}
+
+/* ==========================================================================
+   Contacto y Redes Sociales
+   ========================================================================== */
+.footer-badge-icon {
+  display: inline-flex;
+  padding: 1rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(22, 78, 99, 0.25);
+  color: var(--cyan-400);
+  margin-bottom: 1.5rem;
+  animation: gentle-bounce 1.4s infinite;
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem 2rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.contact-card:hover {
+  background-color: var(--bg-surface-solid);
+}
+
+.contact-card--mail:hover {
+  border-color: var(--cyan-500);
+}
+
+.contact-card--whatsapp:hover {
+  border-color: var(--green-500);
+}
+
+.contact-card__text {
+  text-align: left;
+}
+
+.contact-card__label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.contact-card__value {
+  font-weight: 700;
+  color: var(--text-white);
+  transition: color var(--transition-fast);
+}
+
+.contact-card__icon {
+  color: var(--text-dim);
+  transition: color var(--transition-fast);
+}
+
+.contact-card--mail:hover .contact-card__value,
+.contact-card--mail:hover .contact-card__icon {
+  color: var(--cyan-400);
+}
+
+.contact-card--whatsapp:hover .contact-card__value,
+.contact-card--whatsapp:hover .contact-card__icon {
+  color: var(--green-400);
+}
+
+.social-link {
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.social-link:hover {
+  color: var(--text-white);
+  transform: scale(1.15);
+}

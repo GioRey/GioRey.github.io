@@ -1,0 +1,538 @@
+/**
+ * layout.css
+ * Estructura de navegación fija, menú móvil sin JavaScript,
+ * secciones principales, cuadrículas responsivas y línea de tiempo.
+ */
+
+/* ==========================================================================
+   Navegación superior fija con efecto glassmorphism
+   ========================================================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+  background-color: var(--bg-nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-lg);
+  padding-block: 1rem;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar__brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-white);
+}
+
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.navbar__link {
+  position: relative;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.25rem;
+  width: 0;
+  height: 2px;
+  background-color: var(--cyan-400);
+  transition: width var(--transition-base);
+}
+
+.navbar__link:hover {
+  color: var(--cyan-400);
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+.navbar__cta {
+  display: none;
+}
+
+/* Control del menú móvil basado en checkbox CSS puro */
+.nav-toggle-input {
+  display: none;
+}
+
+.nav-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--text-white);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.nav-toggle-btn .icon-close {
+  display: none;
+}
+
+.nav-toggle-input:checked ~ .navbar__inner .nav-toggle-btn .icon-menu {
+  display: none;
+}
+
+.nav-toggle-input:checked ~ .navbar__inner .nav-toggle-btn .icon-close {
+  display: block;
+}
+
+.mobile-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 1.5rem;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-xl);
+}
+
+.nav-toggle-input:checked ~ .mobile-menu {
+  display: flex;
+}
+
+.mobile-menu__link {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--text-white);
+  padding-block: 0.25rem;
+  transition: color var(--transition-fast);
+}
+
+.mobile-menu__link:hover {
+  color: var(--cyan-400);
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  z-index: 10;
+  padding-top: 8rem;
+  padding-bottom: 5rem;
+}
+
+.hero__grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero__content {
+  width: 100%;
+}
+
+.hero__title {
+  font-size: clamp(2.65rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-white);
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.hero__title-gradient {
+  background: linear-gradient(90deg, var(--cyan-400), var(--blue-500));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  color: var(--text-secondary);
+  max-width: 42rem;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+  border-left: 4px solid var(--border-default);
+  padding-left: 1.5rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.hero__visual {
+  display: none;
+  position: relative;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Secciones generales
+   ========================================================================== */
+.section {
+  position: relative;
+  z-index: 10;
+  padding-block: 5rem;
+}
+
+.section--about {
+  padding-block: 4rem;
+  background-color: rgba(15, 23, 42, 0.35);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.section--services {
+  background-color: rgba(15, 23, 42, 0.5);
+}
+
+.section--projects {
+  padding-block: 6rem;
+  background-color: var(--bg-primary);
+}
+
+.section--experience {
+  background-color: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.section--certifications {
+  background-color: rgba(30, 41, 59, 0.3);
+}
+
+.section__header {
+  margin-bottom: 3.5rem;
+}
+
+.section__header--center {
+  text-align: center;
+}
+
+.section__title {
+  font-size: clamp(1.875rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 0.75rem;
+}
+
+.section__desc {
+  color: var(--text-secondary);
+  max-width: 42rem;
+}
+
+.section__header--center .section__desc {
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   Sobre mí
+   ========================================================================== */
+.about-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.about-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  line-height: 1.75;
+}
+
+.about-bio strong {
+  color: var(--text-white);
+}
+
+.about-quote {
+  border-left: 4px solid var(--cyan-500);
+  padding-left: 1rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Cuadrículas de Servicios, Proyectos y Certificaciones
+   ========================================================================== */
+.services-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.projects-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.certs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+/* ==========================================================================
+   Línea de tiempo (Experiencia)
+   ========================================================================== */
+.experience-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 4rem;
+}
+
+.experience-heading .section__title {
+  margin-bottom: 0;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--border-subtle);
+}
+
+.timeline__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline__dot {
+  position: absolute;
+  left: -2rem;
+  top: 1.5rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-full);
+  background-color: var(--cyan-500);
+  border: 4px solid var(--bg-primary);
+  transform: translateX(-50%);
+  z-index: 10;
+  box-shadow: 0 0 15px rgba(6, 182, 212, 0.55);
+}
+
+.timeline__spacer {
+  display: none;
+}
+
+.timeline__content {
+  width: 100%;
+}
+
+/* ==========================================================================
+   Footer / Contacto
+   ========================================================================== */
+.footer {
+  position: relative;
+  z-index: 10;
+  background-color: var(--bg-footer);
+  padding-block: 5rem;
+  border-top: 1px solid var(--bg-secondary);
+  text-align: center;
+}
+
+.footer__title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 1.25rem;
+}
+
+.footer__desc {
+  color: var(--text-secondary);
+  max-width: 36rem;
+  margin: 0 auto 2.5rem;
+  font-size: 1.125rem;
+}
+
+.footer__desc strong {
+  color: var(--text-white);
+}
+
+.contact-cards {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer__copy {
+  border-top: 1px solid var(--bg-secondary);
+  padding-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer__stack {
+  margin-top: 0.5rem;
+  color: var(--text-dim);
+}
+
+/* ==========================================================================
+   Puntos de quiebre responsivos (Tablet / Desktop)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .navbar__links,
+  .navbar__cta {
+    display: inline-flex;
+  }
+
+  .nav-toggle-btn,
+  .mobile-menu {
+    display: none !important;
+  }
+
+  .hero {
+    padding-top: 11.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .hero__grid {
+    flex-direction: row;
+    gap: 3rem;
+  }
+
+  .hero__content {
+    width: 65%;
+  }
+
+  .hero__visual {
+    display: block;
+    width: 35%;
+  }
+
+  .about-grid {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .about-sidebar {
+    width: 34%;
+    flex-shrink: 0;
+  }
+
+  .about-main {
+    width: 66%;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .projects-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .certs-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Timeline alternado en desktop */
+  .timeline {
+    padding-left: 0;
+  }
+
+  .timeline::before {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .timeline__item {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .timeline__item:nth-child(odd) {
+    flex-direction: row-reverse;
+  }
+
+  .timeline__dot {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .timeline__spacer {
+    display: block;
+    width: 50%;
+  }
+
+  .timeline__content {
+    width: 50%;
+  }
+
+  .timeline__item:nth-child(odd) .timeline__content {
+    padding-left: 3rem;
+  }
+
+  .timeline__item:nth-child(even) .timeline__content {
+    padding-right: 3rem;
+  }
+
+  .contact-cards {
+    flex-direction: row;
+  }
+}
+
+@media (min-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
