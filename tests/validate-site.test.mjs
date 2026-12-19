@@ -123,6 +123,12 @@ test('Incluye las 2 nuevas apps en Google Play y las aplicaciones ya en línea',
       `index.html debe incluir el enlace a ${url}`
     );
   }
+
+  assert.match(
+    html,
+    /Horóscopo Diario[\s\S]*?Kotlin[\s\S]*?Jetpack Compose/,
+    'Horóscopo Diario debe indicar stack Android con Kotlin y Jetpack Compose'
+  );
 });
 
 test('app-ads.txt está ubicado en la raíz del repositorio', () => {
