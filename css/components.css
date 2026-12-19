@@ -395,12 +395,6 @@
   transition: color var(--transition-base);
 }
 
-.project-card__placeholder--adogtame {
-  background: radial-gradient(circle at 30% 20%, rgba(34, 211, 238, 0.25), transparent 55%),
-    linear-gradient(135deg, #0f2942 0%, #0b1120 100%);
-  color: var(--cyan-400);
-}
-
 .project-card__placeholder-label {
   font-size: 0.75rem;
   font-weight: 700;
