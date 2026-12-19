@@ -49,6 +49,7 @@ node --test tests/validate-site.test.mjs
 
 ## Registro de cambios
 
+- **Banners oficiales de las nuevas apps**: se integraron `images/horoscopo_1024x500.png` y `images/adogtame_1024x500.png` en las tarjetas de **Horóscopo Diario** y **aDogtame: Adopción y Rescate**.
 - **Migración a HTML5 y CSS3 puro**: se eliminaron React, Vite, Tailwind CSS, ESLint, `package.json`, `dist/` y la plantilla legacy de `assets/`.
 - **Nuevas apps en release**: se agregaron referencias directas a Google Play para **Horóscopo Diario** (`com.giorey.horoscopodiario`) y **aDogtame: Adopción y Rescate** (`com.giorey.aDogtame`), además de las aplicaciones móviles ya publicadas.
 - **Despliegue estático simplificado**: se actualizó `.github/workflows/deploy.yml` para publicar la raíz directamente en GitHub Pages y se movió `app-ads.txt` a la raíz.

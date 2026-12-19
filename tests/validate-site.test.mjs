@@ -67,6 +67,14 @@ test('Todas las imágenes locales referenciadas en index.html existen en disco',
   const imgSrcMatches = [...html.matchAll(/<img[^>]+src="([^"]+)"/g)];
 
   assert.ok(imgSrcMatches.length > 0, 'Debe haber imágenes de proyectos en index.html');
+  assert.ok(
+    html.includes('src="images/horoscopo_1024x500.png"'),
+    'Horóscopo Diario debe usar images/horoscopo_1024x500.png'
+  );
+  assert.ok(
+    html.includes('src="images/adogtame_1024x500.png"'),
+    'aDogtame debe usar images/adogtame_1024x500.png'
+  );
 
   for (const match of imgSrcMatches) {
     const src = match[1];
