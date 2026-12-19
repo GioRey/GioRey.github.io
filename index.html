@@ -1,28 +1,1540 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jeovani Reyes (GioRey) - Senior Full Stack & Mobile Developer</title>
-    <meta name="description" content="Portafolio de Jeovani Reyes. Desarrollador Senior especializado en Flutter, Node.js y arquitecturas escalables." />
-    
+    <title>Jeovani Reyes (GioRey) - Senior Full Stack &amp; Mobile Developer</title>
+    <meta
+      name="description"
+      content="Portafolio de Jeovani Reyes (GioRey). Desarrollador Senior especializado en Flutter, Android/iOS, Node.js y arquitecturas escalables."
+    />
+
+    <!-- Favicon SVG inline -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='28' fill='%2322d3ee'%3EGR%3C/text%3E%3C/svg%3E"
+    />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://giorey.github.io/" />
-    <meta property="og:title" content="GioRey - Senior Full Stack & Mobile Developer" />
-    <meta property="og:description" content="Portafolio de Jeovani Reyes. Desarrollador Senior especializado en Flutter, Node.js y arquitecturas escalables." />
-    <meta property="og:image" content="https://giorey.github.io/pic00.png" />
+    <meta property="og:title" content="GioRey - Senior Full Stack &amp; Mobile Developer" />
+    <meta
+      property="og:description"
+      content="Portafolio de Jeovani Reyes. Desarrollador Senior especializado en Flutter, Node.js y arquitecturas escalables."
+    />
+    <meta property="og:image" content="https://giorey.github.io/images/pic00.png" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://giorey.github.io/" />
-    <meta property="twitter:title" content="GioRey - Senior Full Stack & Mobile Developer" />
-    <meta property="twitter:description" content="Portafolio de Jeovani Reyes. Desarrollador Senior especializado en Flutter, Node.js y arquitecturas escalables." />
-    <meta property="twitter:image" content="https://giorey.github.io/pic00.png" />
+    <meta property="twitter:title" content="GioRey - Senior Full Stack &amp; Mobile Developer" />
+    <meta
+      property="twitter:description"
+      content="Portafolio de Jeovani Reyes. Desarrollador Senior especializado en Flutter, Node.js y arquitecturas escalables."
+    />
+    <meta property="twitter:image" content="https://giorey.github.io/images/pic00.png" />
+
+    <!-- Hojas de estilo modulares -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
   </head>
+
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <!-- Orbes ambientales animados de fondo -->
+    <div class="bg-orbs" aria-hidden="true">
+      <div class="bg-orb bg-orb--blue"></div>
+      <div class="bg-orb bg-orb--cyan"></div>
+    </div>
+
+    <!-- ====================================================================
+         Barra de navegación fija (con menú móvil CSS puro)
+         ==================================================================== -->
+    <nav class="navbar" aria-label="Navegación principal">
+      <input
+        type="checkbox"
+        id="nav-toggle"
+        class="nav-toggle-input"
+        aria-label="Abrir o cerrar menú de navegación"
+      />
+
+      <div class="container navbar__inner">
+        <a href="#inicio" class="navbar__brand">
+          Gio<span class="text-cyan">Rey</span>
+        </a>
+
+        <div class="navbar__links">
+          <a href="#sobre-mi" class="navbar__link">Sobre mí</a>
+          <a href="#servicios" class="navbar__link">Servicios</a>
+          <a href="#proyectos" class="navbar__link">Proyectos</a>
+          <a href="#experiencia" class="navbar__link">Experiencia</a>
+          <a href="#certificaciones" class="navbar__link">Certificaciones</a>
+        </div>
+
+        <a href="#contacto" class="btn btn--gradient navbar__cta">Contratar</a>
+
+        <label for="nav-toggle" class="nav-toggle-btn" aria-label="Menú">
+          <!-- Icono hamburguesa -->
+          <svg
+            class="icon-menu"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+          <!-- Icono cerrar -->
+          <svg
+            class="icon-close"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </label>
+      </div>
+
+      <!-- Menú desplegable móvil -->
+      <div class="mobile-menu">
+        <a href="#sobre-mi" class="mobile-menu__link">Sobre mí</a>
+        <a href="#servicios" class="mobile-menu__link">Servicios</a>
+        <a href="#proyectos" class="mobile-menu__link">Proyectos</a>
+        <a href="#experiencia" class="mobile-menu__link">Experiencia</a>
+        <a href="#certificaciones" class="mobile-menu__link">Certificaciones</a>
+        <a href="#contacto" class="mobile-menu__link">Contacto</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- ==================================================================
+           Hero Section
+           ================================================================== -->
+      <header id="inicio" class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <div class="status-badge">
+              <span class="status-badge__dot" aria-hidden="true">
+                <span class="status-badge__ping"></span>
+                <span class="status-badge__core"></span>
+              </span>
+              Senior Full Stack &amp; Mobile Developer
+            </div>
+
+            <h1 class="hero__title">
+              Construyendo el futuro <br />
+              <span class="hero__title-gradient">móvil y escalable.</span>
+            </h1>
+
+            <p class="hero__subtitle">
+              Experto en <span class="text-cyan-light">Flutter</span>, Arquitectura Limpia y
+              escalado de Backend con <span class="text-cyan-light">Node.js</span>.
+              Transformando requerimientos complejos en soluciones robustas.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#proyectos" class="btn btn--primary">
+                Ver Portafolio
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                  <line x1="3" y1="9" x2="21" y2="9" />
+                  <line x1="9" y1="21" x2="9" y2="9" />
+                </svg>
+              </a>
+              <a
+                href="https://github.com/GioRey"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--outline"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                  />
+                  <path d="M9 18c-4.51 2-5-2-7-2" />
+                </svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta visual de código Dart -->
+          <div class="hero__visual" aria-hidden="true">
+            <div class="code-card-glow"></div>
+            <div class="code-card">
+              <div class="code-card__header">
+                <span class="code-card__dot code-card__dot--red"></span>
+                <span class="code-card__dot code-card__dot--yellow"></span>
+                <span class="code-card__dot code-card__dot--green"></span>
+                <span class="code-card__filename">developer_profile.dart</span>
+              </div>
+              <div class="code-card__body">
+                <p>
+                  <span class="text-purple">class</span>
+                  <span class="text-yellow">Jeovani</span>
+                  <span class="text-purple">extends</span>
+                  <span class="text-yellow">Developer</span> {
+                </p>
+                <p class="code-card__indent-1 text-muted">// Expert in Mobile Solutions</p>
+                <p class="code-card__indent-1">
+                  <span class="text-cyan">String</span> get level =&gt;
+                  <span class="text-green">'Senior'</span>;
+                </p>
+                <p class="code-card__indent-1">
+                  <span class="text-cyan">int</span> get experience =&gt;
+                  <span class="text-orange">10</span>;
+                </p>
+                <p class="code-card__indent-1">
+                  <span class="text-cyan">List</span>&lt;<span class="text-cyan">String</span
+                  >&gt; get stack =&gt; [
+                </p>
+                <p class="code-card__indent-2"><span class="text-green">'Flutter'</span>,</p>
+                <p class="code-card__indent-2"><span class="text-green">'Node.js'</span>,</p>
+                <p class="code-card__indent-2">
+                  <span class="text-green">'Android/iOS'</span>,
+                </p>
+                <p class="code-card__indent-2"><span class="text-green">'CI/CD'</span></p>
+                <p class="code-card__indent-1">];</p>
+                <p class="code-card__indent-1">
+                  <span class="text-blue">void</span> buildFuture() {
+                </p>
+                <p class="code-card__indent-2 text-muted">code.clean();</p>
+                <p class="code-card__indent-2 text-muted">architecture.scalable();</p>
+                <p class="code-card__indent-1">}</p>
+                <p>}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================================================================
+           Sobre Mí
+           ================================================================== -->
+      <section id="sobre-mi" class="section section--about">
+        <div class="container about-grid">
+          <aside class="about-sidebar">
+            <div class="about-card-wrap">
+              <div class="about-card-glow" aria-hidden="true"></div>
+              <div class="about-card">
+                <svg
+                  class="about-card__icon"
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <h2 class="about-card__title">Sobre mí</h2>
+                <p class="about-card__subtitle">
+                  Pasión por la tecnología y la excelencia técnica.
+                </p>
+                <div class="skills-list">
+                  <span class="skill-pill">Liderazgo</span>
+                  <span class="skill-pill">Clean Code</span>
+                  <span class="skill-pill">Scrum</span>
+                  <span class="skill-pill">Mentoring</span>
+                  <span class="skill-pill">Flutter</span>
+                  <span class="skill-pill">Node.js</span>
+                  <span class="skill-pill">Android/iOS</span>
+                  <span class="skill-pill">CI/CD</span>
+                  <span class="skill-pill">Kotlin</span>
+                  <span class="skill-pill">Java</span>
+                  <span class="skill-pill">Dart</span>
+                  <span class="skill-pill">Python</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="about-main">
+            <h2 class="section__title">Perfil Profesional</h2>
+            <div class="about-bio">
+              <p>
+                Soy un <strong>Desarrollador de Software Senior</strong> con más de
+                <strong>10 años de experiencia profesional</strong> diseñando, desarrollando e
+                implementando soluciones tecnológicas de alto impacto. Mi especialización se
+                centra en el ecosistema móvil (Flutter, Android Java/Kotlin, iOS Swift) y
+                backend (Node.js), donde he perfeccionado la integración de arquitecturas de
+                software robustas.
+              </p>
+              <p>
+                He colaborado en proyectos de misión crítica para sectores exigentes como
+                <strong>Banca Digital, Movilidad y E-commerce</strong>. Mi enfoque no es solo
+                escribir código, sino crear sistemas escalables mediante la integración de APIs
+                RESTful, automatización de CI/CD y despliegues seguros en entornos productivos.
+              </p>
+              <blockquote class="about-quote">
+                "Me desempeño con naturalidad en roles de liderazgo técnico y consultoría,
+                aplicando rigurosamente buenas prácticas de Clean Code, patrones de diseño
+                (SOLID, MVVM) y metodologías ágiles para garantizar la máxima calidad del
+                software."
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Servicios / Especialización Técnica
+           ================================================================== -->
+      <section id="servicios" class="section section--services">
+        <div class="container">
+          <div class="section__header section__header--center">
+            <h2 class="section__title">Especialización Técnica</h2>
+            <p class="section__desc">
+              Más allá de escribir código, diseño ecosistemas digitales robustos y eficientes.
+            </p>
+          </div>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <div class="service-card__icon text-cyan">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Desarrollo Móvil Nativo &amp; Cross</h3>
+              <p class="service-card__desc">
+                Especialista en Flutter y ecosistemas nativos (Android/iOS). Creación de Super
+                Apps modulares y optimización de rendimiento en dispositivos gama media.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon text-purple">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Arquitectura de Software</h3>
+              <p class="service-card__desc">
+                Diseño de soluciones escalables, Clean Architecture, patrones de diseño y
+                refactorización de código legacy para misión crítica.
+              </p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-card__icon text-green">
+                <svg
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+              </div>
+              <h3 class="service-card__title">Backend &amp; Cloud</h3>
+              <p class="service-card__desc">
+                APIs RESTful robustas con Node.js/Express. Integración de bases de datos
+                SQL/NoSQL y despliegue automatizado (CI/CD).
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Portafolio de Proyectos (con filtros CSS puro y apps en línea)
+           ================================================================== -->
+      <section id="proyectos" class="section section--projects">
+        <div class="container">
+          <!-- Inputs radio para filtrado sin JavaScript -->
+          <input
+            type="radio"
+            name="project-filter"
+            id="filter-todos"
+            class="filter-radio"
+            checked
+          />
+          <input
+            type="radio"
+            name="project-filter"
+            id="filter-mobile"
+            class="filter-radio"
+          />
+          <input
+            type="radio"
+            name="project-filter"
+            id="filter-web"
+            class="filter-radio"
+          />
+          <input
+            type="radio"
+            name="project-filter"
+            id="filter-open-source"
+            class="filter-radio"
+          />
+
+          <div class="projects-header">
+            <div>
+              <h2 class="section__title">Portafolio de Proyectos</h2>
+              <p class="section__desc">
+                Aplicaciones publicadas en Google Play, soluciones empresariales y paquetes
+                open source.
+              </p>
+            </div>
+
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar proyectos">
+              <label for="filter-todos" class="filter-tab">Todos</label>
+              <label for="filter-mobile" class="filter-tab">Mobile</label>
+              <label for="filter-web" class="filter-tab">Web</label>
+              <label for="filter-open-source" class="filter-tab">Open Source</label>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- 1. Nuevo Release: Horóscopo Diario -->
+            <article class="project-card project-card--featured" data-category="mobile">
+              <div class="project-card__media">
+                <img
+                  src="images/horoscopos_y_tarot.png"
+                  alt="Horóscopo Diario - Aplicación en Google Play"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--new">Nuevo Release</span>
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Horóscopo Diario</h3>
+                <p class="project-card__desc">
+                  Aplicación móvil publicada en Google Play con predicciones diarias por signo
+                  zodiacal, compatibilidad, contenido astrológico y experiencia fluida optimizada
+                  para Android.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Android</span>
+                    <span class="tech-tag">Google Play</span>
+                    <span class="tech-tag">AdMob</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.giorey.horoscopodiario"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link project-card__link--store"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Nuevo Release: aDogtame -->
+            <article class="project-card project-card--featured" data-category="mobile">
+              <div class="project-card__media">
+                <div class="project-card__placeholder project-card__placeholder--adogtame">
+                  <svg
+                    width="54"
+                    height="54"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="4" r="2" />
+                    <circle cx="18" cy="8" r="2" />
+                    <circle cx="20" cy="16" r="2" />
+                    <path
+                      d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"
+                    />
+                  </svg>
+                  <span class="project-card__placeholder-label">Adopción &amp; Rescate</span>
+                </div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--new">Nuevo Release</span>
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">aDogtame: Adopción y Rescate</h3>
+                <p class="project-card__desc">
+                  Plataforma comunitaria para adopción responsable y rescate animal: carnet
+                  digital privado, alertas de extravío con ubicación difusa, QR dinámico y chat
+                  seguro con cifrado AES-256 anti-extorsión.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Firebase</span>
+                    <span class="tech-tag">AES-256</span>
+                    <span class="tech-tag">Google Play</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.giorey.aDogtame"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link project-card__link--store"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Super App Liverpool -->
+            <article class="project-card" data-category="mobile">
+              <div class="project-card__media">
+                <div class="project-card__placeholder">
+                  <svg
+                    width="48"
+                    height="48"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <polyline points="16 18 22 12 16 6" />
+                    <polyline points="8 6 2 12 8 18" />
+                  </svg>
+                  <span class="project-card__placeholder-label">Super App Modular</span>
+                </div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Super App Liverpool (Recluit)</h3>
+                <p class="project-card__desc">
+                  Arquitectura modular para retail masivo con mini-apps independientes,
+                  despliegues desacoplados y deep linking nativo avanzado.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Micro-frontends</span>
+                    <span class="tech-tag">Node.js</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. ARI - Admin de Rentas -->
+            <article class="project-card" data-category="mobile">
+              <div class="project-card__media">
+                <img
+                  src="images/ari.png"
+                  alt="ARI - Administrador de Rentas de Inmuebles"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">ARI - Admin de Rentas</h3>
+                <p class="project-card__desc">
+                  Plataforma administrativa para gestión inmobiliaria, control de inquilinos,
+                  notificaciones push, mapas y seguimiento de pagos.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Mobile</span>
+                    <span class="tech-tag">API REST</span>
+                    <span class="tech-tag">Firebase</span>
+                    <span class="tech-tag">Maps</span>
+                    <span class="tech-tag">Payments</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.ari"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. One Elite -->
+            <article class="project-card" data-category="mobile">
+              <div class="project-card__media">
+                <img
+                  src="images/one_elite.png"
+                  alt="One Elite - Coaching de salud y ayuno intermitente"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">One Elite</h3>
+                <p class="project-card__desc">
+                  App de coaching de salud, suplementación, meditación mindfulness y ayuno
+                  intermitente con recordatorios y seguimiento de métricas personales.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Charts</span>
+                    <span class="tech-tag">Health</span>
+                    <span class="tech-tag">Mobile</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.oneelite"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Loma Taurina -->
+            <article class="project-card" data-category="mobile">
+              <div class="project-card__media">
+                <img
+                  src="images/loma_taurina.jpg"
+                  alt="Loma Taurina - Gestión de eventos y boletaje"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Loma Taurina</h3>
+                <p class="project-card__desc">
+                  Sistema completo de boletaje, calendario y gestión de eventos integrado con
+                  pasarela de pagos Stripe.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Mobile</span>
+                    <span class="tech-tag">Stripe API</span>
+                    <span class="tech-tag">Backend</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.appgoritmo.lomataurina"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 7. Talento Hits -->
+            <article class="project-card" data-category="mobile">
+              <div class="project-card__media">
+                <img
+                  src="images/talento_hits.png"
+                  alt="Talento Hits - Estación de radio en vivo"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Talento Hits</h3>
+                <p class="project-card__desc">
+                  Aplicación móvil de transmisión de radio en vivo para la estación Talento
+                  Hits en Monterrey con reproducción en segundo plano.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Android</span>
+                    <span class="tech-tag">Streaming</span>
+                    <span class="tech-tag">Audio</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.talentohits.radio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 8. Don Willy -->
+            <article class="project-card" data-category="mobile">
+              <div class="project-card__media">
+                <img
+                  src="images/don_willy.png"
+                  alt="Don Willy - Distribución de dulces y abarrotes"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">MOBILE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Don Willy</h3>
+                <p class="project-card__desc">
+                  Aplicación móvil de catálogo y pedidos para distribución de dulces y
+                  abarrotes con consulta de inventario y precios actualizados.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Mobile</span>
+                    <span class="tech-tag">E-commerce</span>
+                    <span class="tech-tag">Catálogo</span>
+                  </div>
+                  <a
+                    href="https://play.google.com/store/apps/details?id=com.appgoritmomx.donwilly"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en Google Play
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 9. Floating Menu Panel -->
+            <article class="project-card" data-category="open-source">
+              <div class="project-card__media">
+                <img
+                  src="images/floating_menu_panel.gif"
+                  alt="Floating Menu Panel - Paquete Flutter en pub.dev"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">OPEN-SOURCE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Floating Menu Panel</h3>
+                <p class="project-card__desc">
+                  Paquete Flutter publicado en pub.dev para crear menús flotantes arrastrables
+                  e interactivos dentro de cualquier aplicación.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Dart</span>
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Package</span>
+                    <span class="tech-tag">UI/UX</span>
+                  </div>
+                  <a
+                    href="https://pub.dev/packages/floating_menu_panel"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en pub.dev
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 10. Loading Pulse -->
+            <article class="project-card" data-category="open-source">
+              <div class="project-card__media">
+                <img
+                  src="images/loading_pulse.gif"
+                  alt="Loading Pulse - Librería de animación Flutter"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">OPEN-SOURCE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Loading Pulse</h3>
+                <p class="project-card__desc">
+                  Librería de animación circular de carga optimizada para alto rendimiento en
+                  Flutter con soporte para widgets personalizados.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Dart</span>
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Animation</span>
+                  </div>
+                  <a
+                    href="https://pub.dev/packages/loading_pulse"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en pub.dev
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 11. Animated Fav Button -->
+            <article class="project-card" data-category="open-source">
+              <div class="project-card__media">
+                <img
+                  src="images/animated_fav_button.gif"
+                  alt="Animated Fav Button - Botón animado en Flutter"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">OPEN-SOURCE</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">Animated Fav Button</h3>
+                <p class="project-card__desc">
+                  Paquete open source para Flutter que provee botones de reacción y favoritos
+                  animados con microinteracciones fluidas.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Dart</span>
+                    <span class="tech-tag">Flutter</span>
+                    <span class="tech-tag">Animation</span>
+                  </div>
+                  <a
+                    href="https://github.com/GioRey/animated_fav_button"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="project-card__link"
+                  >
+                    Ver en GitHub
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- 12. POS Admin Store -->
+            <article class="project-card" data-category="web">
+              <div class="project-card__media">
+                <img
+                  src="images/pos.png"
+                  alt="POS Admin Store - Backend API RESTful con AdonisJS"
+                  class="project-card__img"
+                  loading="lazy"
+                />
+                <div class="project-card__overlay"></div>
+                <div class="project-card__badges">
+                  <span class="project-badge project-badge--category">WEB</span>
+                </div>
+              </div>
+              <div class="project-card__body">
+                <h3 class="project-card__title">POS Admin Store</h3>
+                <p class="project-card__desc">
+                  Backend robusto desarrollado con AdonisJS (Node.js) para la gestión de una
+                  tienda online. Implementa un API RESTful para productos, inventario, usuarios
+                  y pedidos enfocado en eficiencia y seguridad.
+                </p>
+                <div class="project-card__footer">
+                  <div class="tech-tags">
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">AdonisJS</span>
+                    <span class="tech-tag">API RESTful</span>
+                    <span class="tech-tag">SQL</span>
+                    <span class="tech-tag">Reporting</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Trayectoria Profesional (Línea de tiempo)
+           ================================================================== -->
+      <section id="experiencia" class="section section--experience">
+        <div class="container">
+          <div class="experience-heading">
+            <div class="experience-icon-box" aria-hidden="true">
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+              </svg>
+            </div>
+            <h2 class="section__title">Trayectoria Profesional</h2>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__spacer" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="exp-card">
+                  <div class="exp-card__header">
+                    <div>
+                      <h3 class="exp-card__role">Desarrollador SR Full Stack</h3>
+                      <div class="exp-card__company">RECLUIT (Liverpool)</div>
+                    </div>
+                    <span class="exp-card__period">Jul 2024 - Actualidad</span>
+                  </div>
+                  <p class="exp-card__desc">
+                    Diseño e implementación de una Super App modular en Flutter. Reducción del
+                    30% en tiempos de despliegue mediante miniaplicaciones independientes.
+                    Optimización de backend en Node.js reduciendo tiempos de respuesta en un
+                    25%. Integración de Deeplinks nativos.
+                  </p>
+                  <div class="exp-card__footer">
+                    <div class="exp-tags">
+                      <span class="exp-tag">Flutter</span>
+                      <span class="exp-tag">Node.js</span>
+                      <span class="exp-tag">Micro-frontends</span>
+                      <span class="exp-tag">CI/CD</span>
+                    </div>
+                    <span class="exp-card__highlight">Liderazgo Técnico</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__spacer" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="exp-card">
+                  <div class="exp-card__header">
+                    <div>
+                      <h3 class="exp-card__role">Consultor SR</h3>
+                      <div class="exp-card__company">MINSAIT</div>
+                    </div>
+                    <span class="exp-card__period">Oct 2023 - Jun 2024</span>
+                  </div>
+                  <p class="exp-card__desc">
+                    Liderazgo técnico en Super App bancaria. Desarrollo e implementación de un
+                    teclado personalizado seguro para operaciones financieras, además de
+                    módulos de transferencias, pagos QR y autenticación biométrica. Reducción
+                    del 40% en uso de recursos y definición de guidelines de arquitectura.
+                  </p>
+                  <div class="exp-card__footer">
+                    <div class="exp-tags">
+                      <span class="exp-tag">Flutter</span>
+                      <span class="exp-tag">Security</span>
+                      <span class="exp-tag">Custom Keyboard</span>
+                      <span class="exp-tag">Banking</span>
+                    </div>
+                    <span class="exp-card__highlight">Fintech</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__spacer" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="exp-card">
+                  <div class="exp-card__header">
+                    <div>
+                      <h3 class="exp-card__role">Desarrollador SR</h3>
+                      <div class="exp-card__company">LION INTEL SOLUTION</div>
+                    </div>
+                    <span class="exp-card__period">May 2023 - Oct 2023</span>
+                  </div>
+                  <p class="exp-card__desc">
+                    Desarrollo de solución de transporte tipo InDrive. Gestión de
+                    geolocalización en tiempo real para 5,000+ usuarios. Migración de legacy
+                    Java/Kotlin a Flutter (35% menos tiempo de mantenimiento).
+                  </p>
+                  <div class="exp-card__footer">
+                    <div class="exp-tags">
+                      <span class="exp-tag">Maps SDK</span>
+                      <span class="exp-tag">Firebase</span>
+                      <span class="exp-tag">Real-time</span>
+                      <span class="exp-tag">Migration</span>
+                    </div>
+                    <span class="exp-card__highlight">Movilidad</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="timeline__item">
+              <span class="timeline__dot" aria-hidden="true"></span>
+              <div class="timeline__spacer" aria-hidden="true"></div>
+              <div class="timeline__content">
+                <div class="exp-card">
+                  <div class="exp-card__header">
+                    <div>
+                      <h3 class="exp-card__role">Desarrollador SSR</h3>
+                      <div class="exp-card__company">BIC SOFTWARE SOLUTION</div>
+                    </div>
+                    <span class="exp-card__period">Jul 2022 - Dic 2022</span>
+                  </div>
+                  <p class="exp-card__desc">
+                    Mantenimiento de apps médicas en Flutter y Java. Reducción de errores
+                    críticos en un 15% mediante refactorización y unit testing.
+                  </p>
+                  <div class="exp-card__footer">
+                    <div class="exp-tags">
+                      <span class="exp-tag">Flutter</span>
+                      <span class="exp-tag">Java</span>
+                      <span class="exp-tag">Healthcare</span>
+                    </div>
+                    <span class="exp-card__highlight">Salud</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Educación, Cursos e Idiomas
+           ================================================================== -->
+      <section id="certificaciones" class="section section--certifications">
+        <div class="container certs-grid">
+          <div>
+            <h2 class="subsection-title">
+              <svg
+                class="text-purple"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+              Educación
+            </h2>
+
+            <article class="edu-card">
+              <h3 class="edu-card__title">Secundaria Técnica 78</h3>
+              <p class="edu-card__meta">Certificado Obtenido (2009 - 2012)</p>
+              <p class="edu-card__loc">CDMX, México</p>
+            </article>
+
+            <article class="edu-card edu-card--muted">
+              <h3 class="edu-card__title">Colegio de Bachilleres 1</h3>
+              <p class="edu-card__meta">Informática (Incompleto)</p>
+            </article>
+          </div>
+
+          <div>
+            <h2 class="subsection-title">
+              <svg
+                class="text-yellow"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="8" r="6" />
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+              </svg>
+              Cursos &amp; Idiomas
+            </h2>
+
+            <div class="courses-list">
+              <div class="course-item">
+                <span>Aprende Scrum</span>
+                <svg
+                  class="text-yellow"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+              <div class="course-item">
+                <span>Domina Kotlin</span>
+                <svg
+                  class="text-purple"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2" />
+                  <line x1="12" y1="18" x2="12.01" y2="18" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="languages-card">
+              <h3 class="languages-card__title">Idiomas</h3>
+
+              <div class="lang-item">
+                <div class="lang-item__row">
+                  <span>Español</span>
+                  <span class="text-cyan">Nativo</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-fill--full"></div>
+                </div>
+              </div>
+
+              <div class="lang-item">
+                <div class="lang-item__row">
+                  <span>Inglés</span>
+                  <span class="text-cyan">Lectura Técnica</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-fill--60"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ====================================================================
+         Footer / Contacto
+         ==================================================================== -->
+    <footer id="contacto" class="footer">
+      <div class="container">
+        <div class="footer-badge-icon" aria-hidden="true">
+          <svg
+            width="32"
+            height="32"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+          </svg>
+        </div>
+
+        <h2 class="footer__title">¿Hablamos?</h2>
+        <p class="footer__desc">
+          Actualmente abierto a oportunidades para roles de
+          <strong>Liderazgo Técnico</strong>, <strong>Flutter Senior</strong> y
+          <strong>Full Stack</strong>.
+        </p>
+
+        <div class="contact-cards">
+          <a href="mailto:gliorey87@gmail.com" class="contact-card contact-card--mail">
+            <div class="contact-card__text">
+              <div class="contact-card__label">Envíame un correo</div>
+              <div class="contact-card__value">gliorey87@gmail.com</div>
+            </div>
+            <svg
+              class="contact-card__icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://wa.me/527299438560"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-card contact-card--whatsapp"
+          >
+            <div class="contact-card__text">
+              <div class="contact-card__label">WhatsApp Directo</div>
+              <div class="contact-card__value">+52 7299438560</div>
+            </div>
+            <svg
+              class="contact-card__icon"
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="social-links">
+          <a
+            href="https://github.com/GioRey"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="GitHub"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+              />
+              <path d="M9 18c-4.51 2-5-2-7-2" />
+            </svg>
+          </a>
+
+          <a
+            href="https://linkedin.com/in/jeovani-reyes-9556ab1b0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="LinkedIn"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path
+                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+              />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+
+          <a href="mailto:gliorey87@gmail.com" class="social-link" aria-label="Email">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </a>
+
+          <a
+            href="https://wa.me/527299438560"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="social-link"
+            aria-label="WhatsApp"
+          >
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="footer__copy">
+          <p>&copy; 2026 Jeovani Reyes Mendoza.</p>
+          <p class="footer__stack">Hecho con HTML5 &amp; CSS3</p>
+        </div>
+      </div>
+    </footer>
   </body>
 </html>

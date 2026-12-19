@@ -1,0 +1,183 @@
+/**
+ * base.css
+ * Reset minimalista, estilos tipográficos base, scroll suave,
+ * decoración ambiental animada y utilidades generales.
+ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(6, 182, 212, 0.3);
+  color: var(--cyan-200);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* Contenedor principal centrado */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+/* Orbes de luz ambientales fijos en el fondo */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-orb {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: var(--radius-full);
+  filter: blur(100px);
+  animation: orb-pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.bg-orb--blue {
+  top: 0;
+  left: 25%;
+  background-color: rgba(37, 99, 235, 0.12);
+}
+
+.bg-orb--cyan {
+  bottom: 0;
+  right: 25%;
+  background-color: rgba(8, 145, 178, 0.12);
+  animation-delay: 0.7s;
+}
+
+/* Animaciones reutilizables */
+@keyframes orb-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes status-ping {
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes gentle-bounce {
+  0%,
+  100% {
+    transform: translateY(-15%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+  50% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+/* Accesibilidad: ocultar elementos visualmente pero mantenerlos en DOM */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Utilidades de color de texto */
+.text-cyan {
+  color: var(--cyan-400);
+}
+
+.text-cyan-light {
+  color: var(--cyan-300);
+}
+
+.text-purple {
+  color: var(--purple-400);
+}
+
+.text-green {
+  color: var(--green-400);
+}
+
+.text-yellow {
+  color: var(--yellow-400);
+}
+
+.text-orange {
+  color: var(--orange-400);
+}
+
+.text-blue {
+  color: var(--blue-400);
+}
+
+.text-muted {
+  color: var(--text-secondary);
+}
+
+/* Respetar preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
